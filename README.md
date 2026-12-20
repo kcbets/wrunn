@@ -31,7 +31,7 @@ Copy `.env.example` to `.env.local` for local overrides. Do not commit `.env` fi
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_COFFEE_PASS_URL` | Signed Apple Wallet link for the coffee demo |
+| `NEXT_PUBLIC_COFFEE_PASS_URL` | Optional override for the coffee pass. Defaults to `https://www.campusrun.network/c/ninth-cup-coffee-0001-sr5a`. |
 | `NEXT_PUBLIC_CPG_PASS_URL` | Signed Apple Wallet link for the CPG demo |
 | `NEXT_PUBLIC_FESTIVAL_PASS_URL` | Signed Apple Wallet link for the festival demo |
 | `CONTACT_WEBHOOK_URL` | Optional webhook for demo requests |
@@ -39,7 +39,7 @@ Copy `.env.example` to `.env.local` for local overrides. Do not commit `.env` fi
 | `CONTACT_FROM_EMAIL` | Optional Resend from address |
 | `CONTACT_TO_EMAIL` | Optional inbox for demo requests |
 
-If the pass URLs are empty, Add to Apple Wallet opens a preview explaining that the live `.pkpass` link is ready to connect. Once shared `/c/{cardId}` links are minted, drop those URLs into Vercel and the buttons plus QR codes serve the real passes.
+Coffee Add to Apple Wallet buttons and QR codes use the live Ninth Cup pass by default. CPG and festival still open a preview until their pass URLs are set. Drop a new URL into the matching Vercel environment variable to override any vertical with no code change.
 
 The contact form validates and succeeds without webhook or Resend credentials. Add those variables when you want leads delivered automatically.
 

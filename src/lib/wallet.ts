@@ -1,5 +1,8 @@
 import type { PassVertical } from "@/lib/passes";
 
+export const DEFAULT_COFFEE_PASS_URL =
+  "https://www.campusrun.network/c/ninth-cup-coffee-0001-sr5a";
+
 const PASS_ENV: Record<PassVertical, string | undefined> = {
   coffee: process.env.NEXT_PUBLIC_COFFEE_PASS_URL,
   cpg: process.env.NEXT_PUBLIC_CPG_PASS_URL,
@@ -8,7 +11,13 @@ const PASS_ENV: Record<PassVertical, string | undefined> = {
 
 export function getPassUrl(vertical: PassVertical): string | null {
   const value = PASS_ENV[vertical]?.trim();
-  return value ? value : null;
+  if (value) return value;
+  if (vertical === "coffee") {
+    return (
+      process.env.NEXT_PUBLIC_COFFEE_PASS_URL?.trim() || DEFAULT_COFFEE_PASS_URL
+    );
+  }
+  return null;
 }
 
 export function getPassQrValue(

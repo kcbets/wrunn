@@ -5,6 +5,7 @@ import { LiveDemoStrip } from "@/components/LiveDemoStrip";
 import { ShowcaseGrid } from "@/components/ShowcaseGrid";
 import { WalletPass } from "@/components/WalletPass";
 import { ninthCupPass } from "@/lib/passes";
+import { getPassUrl } from "@/lib/wallet";
 
 const STEPS = [
   {
@@ -101,7 +102,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <LiveDemoStrip />
+      <LiveDemoStrip coffeePassUrl={getPassUrl("coffee")} />
 
       <section id="contact" className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2">
         <div>

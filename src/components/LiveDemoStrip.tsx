@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { AddToWallet } from "@/components/AddToWallet";
 import { WalletPass } from "@/components/WalletPass";
 import {
   coffeePassWithPunches,
@@ -18,7 +19,11 @@ const TABS = [
 
 type TabId = (typeof TABS)[number]["id"];
 
-export function LiveDemoStrip() {
+export function LiveDemoStrip({
+  coffeePassUrl,
+}: {
+  coffeePassUrl: string | null;
+}) {
   const [tab, setTab] = useState<TabId>("coffee");
   const [punches, setPunches] = useState(3);
   const [sampled, setSampled] = useState(false);
@@ -117,6 +122,12 @@ export function LiveDemoStrip() {
             >
               Open {active.label} demo
             </Link>
+            {tab === "coffee" ? (
+              <AddToWallet
+                passUrl={coffeePassUrl}
+                verticalLabel="Ninth Cup Coffee"
+              />
+            ) : null}
           </div>
         </div>
 
