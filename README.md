@@ -1,1 +1,48 @@
 # wrunn
+
+Marketing site and live demos for [wrunn.com](https://wrunn.com). Built with Next.js App Router, TypeScript, and Tailwind CSS for Vercel.
+
+## Pages
+
+- `/` — homepage, showcase, live preview, and demo request
+- `/coffee` — Ninth Cup Coffee continuity demo
+- `/cpg` — CPG sampling attribution demo
+- `/festival` — festival and sponsor ROI demo
+- `POST /api/contact` — demo request intake
+
+## Local development
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
+
+## Environment variables
+
+Copy `.env.example` to `.env.local` for local overrides. Do not commit `.env` files.
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_COFFEE_PASS_URL` | Signed Apple Wallet link for the coffee demo |
+| `NEXT_PUBLIC_CPG_PASS_URL` | Signed Apple Wallet link for the CPG demo |
+| `NEXT_PUBLIC_FESTIVAL_PASS_URL` | Signed Apple Wallet link for the festival demo |
+| `CONTACT_WEBHOOK_URL` | Optional webhook for demo requests |
+| `RESEND_API_KEY` | Optional Resend API key |
+| `CONTACT_FROM_EMAIL` | Optional Resend from address |
+| `CONTACT_TO_EMAIL` | Optional inbox for demo requests |
+
+If the pass URLs are empty, Add to Apple Wallet opens a preview explaining that the live `.pkpass` link is ready to connect. Once shared `/c/{cardId}` links are minted, drop those URLs into Vercel and the buttons plus QR codes serve the real passes.
+
+The contact form validates and succeeds without webhook or Resend credentials. Add those variables when you want leads delivered automatically.
+
+## Deploy
+
+Connect this repository to Vercel. The production host is `wrunn.com`.
