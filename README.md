@@ -4,11 +4,11 @@ Marketing site and live demos for [wrunn.com](https://wrunn.com). Built with Nex
 
 ## Pages
 
-- `/` — homepage, showcase, live preview, and demo request
+- `/` — editorial homepage, activation gallery, and custom pass form
 - `/coffee` — Ninth Cup Coffee continuity demo
 - `/cpg` — CPG sampling attribution demo
 - `/festival` — festival and sponsor ROI demo
-- `POST /api/contact` — demo request intake
+- `POST /api/contact` — custom pass request intake
 
 ## Local development
 

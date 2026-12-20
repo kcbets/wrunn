@@ -25,10 +25,10 @@ function allowRequest(ip: string) {
 }
 
 async function deliverLead(payload: {
-  name: string;
   email: string;
-  company: string;
-  activationType: string;
+  brand: string;
+  unlock: string;
+  audienceSize: string;
 }) {
   const webhook = process.env.CONTACT_WEBHOOK_URL?.trim();
   const resendKey = process.env.RESEND_API_KEY?.trim();
@@ -36,10 +36,10 @@ async function deliverLead(payload: {
   const from = process.env.CONTACT_FROM_EMAIL?.trim();
 
   const summary = [
-    `Name: ${payload.name}`,
     `Email: ${payload.email}`,
-    `Company: ${payload.company}`,
-    `Activation: ${payload.activationType}`,
+    `Brand: ${payload.brand}`,
+    `Unlock: ${payload.unlock}`,
+    `Audience: ${payload.audienceSize}`,
   ].join("\n");
 
   let delivered = false;
@@ -67,7 +67,7 @@ async function deliverLead(payload: {
         from,
         to: [to],
         reply_to: payload.email,
-        subject: `wrunn demo request — ${payload.company}`,
+        subject: `wrunn custom pass — ${payload.brand}`,
         text: summary,
       }),
     });

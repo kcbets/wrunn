@@ -1,19 +1,12 @@
-export const ACTIVATION_TYPES = [
-  "Coffee / hospitality",
-  "CPG sampling",
-  "Festival / live event",
-  "Retail / pop-up",
-  "Agency / multi-brand",
-  "Other",
-] as const;
+export const AUDIENCE_SIZES = ["Under 500", "500 – 5,000", "5,000+"] as const;
 
-export type ActivationType = (typeof ACTIVATION_TYPES)[number];
+export type AudienceSize = (typeof AUDIENCE_SIZES)[number];
 
 export type ContactPayload = {
-  name: string;
   email: string;
-  company: string;
-  activationType: ActivationType;
+  brand: string;
+  unlock: string;
+  audienceSize: AudienceSize;
   website?: string;
 };
 
@@ -27,40 +20,40 @@ export function parseContactPayload(input: unknown):
   }
 
   const body = input as Record<string, unknown>;
-  const name = typeof body.name === "string" ? body.name.trim() : "";
   const email = typeof body.email === "string" ? body.email.trim() : "";
-  const company = typeof body.company === "string" ? body.company.trim() : "";
-  const activationType =
-    typeof body.activationType === "string" ? body.activationType.trim() : "";
+  const brand = typeof body.brand === "string" ? body.brand.trim() : "";
+  const unlock = typeof body.unlock === "string" ? body.unlock.trim() : "";
+  const audienceSize =
+    typeof body.audienceSize === "string" ? body.audienceSize.trim() : "";
   const website = typeof body.website === "string" ? body.website.trim() : "";
 
   if (website) {
     return { ok: false, error: "Unable to send this request." };
   }
 
-  if (name.length < 2 || name.length > 80) {
-    return { ok: false, error: "Please enter your name." };
-  }
-
   if (!EMAIL_PATTERN.test(email) || email.length > 120) {
     return { ok: false, error: "Please enter a valid work email." };
   }
 
-  if (company.length < 2 || company.length > 80) {
-    return { ok: false, error: "Please enter your company or agency." };
+  if (brand.length < 2 || brand.length > 80) {
+    return { ok: false, error: "Please enter your brand or event name." };
   }
 
-  if (!ACTIVATION_TYPES.includes(activationType as ActivationType)) {
-    return { ok: false, error: "Please choose an activation type." };
+  if (unlock.length < 2 || unlock.length > 160) {
+    return { ok: false, error: "Please tell us what the pass should unlock." };
+  }
+
+  if (!AUDIENCE_SIZES.includes(audienceSize as AudienceSize)) {
+    return { ok: false, error: "Please choose an audience size." };
   }
 
   return {
     ok: true,
     data: {
-      name,
       email,
-      company,
-      activationType: activationType as ActivationType,
+      brand,
+      unlock,
+      audienceSize: audienceSize as AudienceSize,
     },
   };
 }

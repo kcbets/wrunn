@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
@@ -7,6 +7,13 @@ import "./globals.css";
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
@@ -19,20 +26,11 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://wrunn.com"),
   title: {
-    default: "wrunn — Keep the relationship after the activation",
+    default: "wrunn — Real-world activations, built to measure",
     template: "%s · wrunn",
   },
   description:
     "wrunn turns samples, coffee visits, and festival moments into ongoing customer relationships through Apple Wallet passes. No app download.",
-  openGraph: {
-    title: "wrunn",
-    description:
-      "Turn physical brand interactions into measurable digital relationships with Apple Wallet passes.",
-    url: "https://wrunn.com",
-    siteName: "wrunn",
-    locale: "en_US",
-    type: "website",
-  },
 };
 
 export const viewport: Viewport = {
@@ -45,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-chalk text-ink">
         <a

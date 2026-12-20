@@ -4,29 +4,40 @@ import { Wordmark } from "@/components/Wordmark";
 export function SiteFooter() {
   return (
     <footer className="border-t border-hairline bg-chalk">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-10 sm:flex-row sm:items-end sm:justify-between sm:px-8">
-        <div>
+      <div className="mx-auto grid max-w-[1312px] gap-12 px-5 py-16 sm:px-10 lg:grid-cols-[1.3fr_1fr_1fr] lg:px-16">
+        <div className="max-w-sm">
           <Link href="/" className="inline-block text-pine" aria-label="wrunn home">
             <Wordmark className="h-5 w-auto" />
           </Link>
-          <p className="mt-4 max-w-sm text-sm leading-6 text-muted">
-            Physical interactions, kept as ongoing customer relationships.
+          <p className="font-serif mt-7 text-[24px] leading-[1.3] tracking-tight text-ink">
+            Real-world activations, built to measure
           </p>
         </div>
-        <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink">
-          <Link href="/coffee" className="hover:text-pine">
-            Coffee
-          </Link>
-          <Link href="/cpg" className="hover:text-pine">
-            CPG
-          </Link>
-          <Link href="/festival" className="hover:text-pine">
-            Festival
-          </Link>
-          <a href="https://wrunn.com" className="hover:text-pine">
-            wrunn.com
-          </a>
+        <div>
+          <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-muted">
+            Get involved
+          </p>
+          <div className="mt-5 flex flex-col gap-4 text-[16px]">
+            <Link href="/coffee">Coffee Demo</Link>
+            <Link href="/cpg">CPG</Link>
+            <Link href="/festival">Festival</Link>
+            <Link href="/#custom">Get a custom pass</Link>
+            <a href="mailto:hello@wrunn.com">hello@wrunn.com</a>
+          </div>
         </div>
+        <div>
+          <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-muted">
+            Site
+          </p>
+          <div className="mt-5 flex flex-col gap-4 text-[16px]">
+            <Link href="/#work">See our work</Link>
+            <Link href="/#custom">Build a pass</Link>
+            <a href="https://wrunn.com">wrunn.com</a>
+          </div>
+        </div>
+      </div>
+      <div className="mx-auto max-w-[1312px] border-t border-hairline px-5 py-7 text-[13px] text-muted sm:px-10 lg:px-16">
+        © 2026 wrunn. All rights reserved.
       </div>
     </footer>
   );
