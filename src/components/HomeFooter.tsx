@@ -23,7 +23,6 @@ export function HomeFooter({ onBook }: { onBook: () => void }) {
             <button type="button" onClick={onBook} className="text-left">
               For brands
             </button>
-            <a href="mailto:hello@wrunn.com">hello@wrunn.com</a>
           </div>
         </div>
         <div>
@@ -31,9 +30,9 @@ export function HomeFooter({ onBook }: { onBook: () => void }) {
             Legal
           </p>
           <div className="mt-5 flex flex-col items-start gap-4 text-[16px] text-[#0a0a0a]">
-            <span>Privacy Policy</span>
-            <span>Terms of Use</span>
-            <span>Cookie Policy</span>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/cookies">Cookies</Link>
           </div>
         </div>
       </div>

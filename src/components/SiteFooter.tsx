@@ -23,7 +23,6 @@ export function SiteFooter() {
             <Link href="/cpg">CPG</Link>
             <Link href="/festival">Festival</Link>
             <Link href="/#custom">Get a custom pass</Link>
-            <a href="mailto:hello@wrunn.com">hello@wrunn.com</a>
           </div>
         </div>
         <div>
@@ -37,8 +36,13 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="mx-auto max-w-[1312px] border-t border-hairline px-5 py-7 text-[13px] text-muted sm:px-10 lg:px-16">
-        © 2026 wrunn. All rights reserved.
+      <div className="mx-auto flex max-w-[1312px] flex-col gap-3 border-t border-hairline px-5 py-7 text-[13px] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16">
+        <p>© 2026 wrunn. All rights reserved.</p>
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
+          <Link href="/cookies">Cookies</Link>
+        </div>
       </div>
     </footer>
   );
