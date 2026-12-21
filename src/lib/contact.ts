@@ -24,9 +24,31 @@ export type ContactPayload =
       email: string;
       audienceSize: AudienceSize;
       website?: string;
+    }
+  | {
+      intent: "partnership";
+      business: string;
+      name: string;
+      linkedin: string;
+      offer?: string;
+      website?: string;
     };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function normalizeLinkedIn(value: string) {
+  if (value.length < 3 || value.length > 200) return null;
+  const withScheme = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+  try {
+    const url = new URL(withScheme);
+    const host = url.hostname.replace(/^www\./, "").toLowerCase();
+    if (host !== "linkedin.com" && !host.endsWith(".linkedin.com")) return null;
+    if (!url.pathname || url.pathname === "/") return null;
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
 
 export function parseContactPayload(input: unknown):
   | { ok: true; data: ContactPayload }
@@ -41,6 +63,39 @@ export function parseContactPayload(input: unknown):
 
   if (website) {
     return { ok: false, error: "Unable to send this request." };
+  }
+
+  if (body.intent === "partnership") {
+    const business = typeof body.business === "string" ? body.business.trim() : "";
+    const name = typeof body.name === "string" ? body.name.trim() : "";
+    const linkedin = normalizeLinkedIn(
+      typeof body.linkedin === "string" ? body.linkedin.trim() : "",
+    );
+    const offer = typeof body.offer === "string" ? body.offer.trim() : "";
+
+    if (business.length < 2 || business.length > 80) {
+      return { ok: false, error: "Please enter your business name." };
+    }
+    if (name.length < 2 || name.length > 80) {
+      return { ok: false, error: "Please enter your name." };
+    }
+    if (!linkedin) {
+      return { ok: false, error: "Please enter a LinkedIn profile URL." };
+    }
+    if (offer.length > 600) {
+      return { ok: false, error: "Please keep your note under 600 characters." };
+    }
+
+    return {
+      ok: true,
+      data: {
+        intent: "partnership",
+        business,
+        name,
+        linkedin,
+        ...(offer ? { offer } : {}),
+      },
+    };
   }
 
   if (body.intent === "guide") {

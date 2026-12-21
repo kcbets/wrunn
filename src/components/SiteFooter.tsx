@@ -1,7 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { Wordmark } from "@/components/Wordmark";
 
-export function SiteFooter() {
+export function SiteFooter({ onCustomPass }: { onCustomPass?: () => void }) {
   return (
     <footer className="border-t border-hairline bg-chalk">
       <div className="mx-auto grid max-w-[1312px] gap-12 px-5 py-16 sm:px-10 lg:grid-cols-[1.3fr_1fr_1fr] lg:px-16">
@@ -22,7 +24,13 @@ export function SiteFooter() {
             <Link href="/coffee">Coffee Demo</Link>
             <Link href="/cpg">CPG</Link>
             <Link href="/festival">Festival</Link>
-            <Link href="/#custom">Get a custom pass</Link>
+            {onCustomPass ? (
+              <button type="button" onClick={onCustomPass} className="text-left">
+                Get a custom pass
+              </button>
+            ) : (
+              <Link href="/#custom">Get a custom pass</Link>
+            )}
           </div>
         </div>
         <div>

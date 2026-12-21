@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BookingModal } from "@/components/BookingModal";
 import { GuideModal } from "@/components/GuideModal";
+import { PartnershipModal } from "@/components/PartnershipModal";
 import { HomeCarousel } from "@/components/HomeCarousel";
 import { HomeFooter } from "@/components/HomeFooter";
 import { HomeHeader } from "@/components/HomeHeader";
@@ -12,6 +13,7 @@ import { Wordmark } from "@/components/Wordmark";
 export function HomePage() {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [partnershipOpen, setPartnershipOpen] = useState(false);
   const [play, setPlay] = useState(false);
 
   useEffect(() => {
@@ -122,6 +124,13 @@ export function HomePage() {
             <p className="text-[18px] font-medium leading-[1.65] tracking-[-0.012em] text-pine sm:text-[20px]">
               We&apos;re exploring partnerships that would allow us to recruit qualified consumers, expose them to different marketing experiences, and measure their actual purchasing behavior over 90 days, including in physical retail environments.
             </p>
+            <button
+              type="button"
+              onClick={() => setPartnershipOpen(true)}
+              className="mt-4 text-left text-[18px] font-medium tracking-[-0.012em] text-pine underline decoration-pine/50 underline-offset-[5px] transition-colors hover:decoration-pine sm:text-[20px]"
+            >
+              Think you can fit?
+            </button>
             <p className="mt-6 text-[22px] font-bold leading-[1.3] tracking-[-0.02em] text-pine sm:text-[26px]">
               Wrunn measures what happens after the sample.
             </p>
@@ -146,6 +155,7 @@ export function HomePage() {
       <HomeFooter onBook={() => setBookingOpen(true)} />
       <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
       <GuideModal open={guideOpen} onClose={() => setGuideOpen(false)} />
+      <PartnershipModal open={partnershipOpen} onClose={() => setPartnershipOpen(false)} />
     </div>
   );
 }

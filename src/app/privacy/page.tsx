@@ -21,7 +21,7 @@ export default function PrivacyPage() {
       </LegalSection>
       <LegalSection title="Contact and guide inquiries">
         <p>
-          If you submit a contact form, meeting request, custom pass request, or Wallet Pass 101 guide request, we receive the details you enter. That can include your name, company, email, audience size, and the message or request itself. We use those details to respond and to follow up about the request.
+          If you submit a contact form, meeting request, custom pass request, Wallet Pass 101 guide request, or partnership inquiry, we receive the details you enter. That can include your name, company, email, LinkedIn profile, audience size, and the message or request itself. We use those details to respond and to follow up about the request.
         </p>
       </LegalSection>
       <LegalSection title="Wallet pass reporting">

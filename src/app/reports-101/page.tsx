@@ -171,7 +171,7 @@ export default function ReportsPage() {
       <section className="mx-auto grid max-w-[1312px] gap-8 px-5 py-12 sm:px-10 lg:grid-cols-3 lg:px-16 lg:py-16">
         {STEPS.map((step) => (
           <div key={step.n}>
-            <p className="font-serif text-[28px] text-pine">{step.n}</p>
+            <p className="text-[28px] font-bold tracking-[-0.04em] text-pine">{step.n}</p>
             <h2 className="mt-2 text-[22px] font-semibold tracking-[-0.02em]">{step.title}</h2>
             <p className="mt-3 text-[15.5px] leading-[1.55] text-ink/75">{step.body}</p>
           </div>

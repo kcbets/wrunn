@@ -44,18 +44,28 @@ async function deliverLead(payload: ContactPayload) {
             `Audience: ${payload.audienceSize}`,
             "Request: Wallet Pass 101 guide",
           ].join("\n")
-        : [
-            `Email: ${payload.email}`,
-            `Brand: ${payload.brand}`,
-            `Unlock: ${payload.unlock}`,
-            `Audience: ${payload.audienceSize}`,
-          ].join("\n");
+        : payload.intent === "partnership"
+          ? [
+              `Business: ${payload.business}`,
+              `Name: ${payload.name}`,
+              `LinkedIn: ${payload.linkedin}`,
+              `Offer: ${payload.offer || "Not provided"}`,
+            ].join("\n")
+          : [
+              `Email: ${payload.email}`,
+              `Brand: ${payload.brand}`,
+              `Unlock: ${payload.unlock}`,
+              `Audience: ${payload.audienceSize}`,
+            ].join("\n");
   const subject =
     payload.intent === "booking"
       ? `wrunn meeting request: ${payload.business}`
       : payload.intent === "guide"
         ? `wrunn Wallet Pass 101 request: ${payload.company}`
-        : `wrunn custom pass: ${payload.brand}`;
+        : payload.intent === "partnership"
+          ? `wrunn partnership inquiry: ${payload.business}`
+          : `wrunn custom pass: ${payload.brand}`;
+  const replyTo = "email" in payload ? payload.email : undefined;
 
   let delivered = false;
 
@@ -81,7 +91,7 @@ async function deliverLead(payload: ContactPayload) {
       body: JSON.stringify({
         from,
         to: [to],
-        reply_to: payload.email,
+        ...(replyTo ? { reply_to: replyTo } : {}),
         subject,
         text: summary,
       }),
@@ -117,6 +127,9 @@ export async function POST(request: Request) {
 
   try {
     const delivered = await deliverLead(parsed.data);
+    if (!delivered) {
+      console.info("[contact] accepted without email or webhook delivery", parsed.data);
+    }
     return Response.json({ ok: true, delivered });
   } catch {
     return Response.json(

@@ -6,8 +6,18 @@ import { Wordmark } from "@/components/Wordmark";
 
 const LINKS = [{ href: "/reports-101", label: "Reports 101" }];
 
-export function SiteHeader() {
+export function SiteHeader({ onCustomPass }: { onCustomPass?: () => void }) {
   const [open, setOpen] = useState(false);
+
+  function openPass() {
+    setOpen(false);
+    onCustomPass?.();
+  }
+
+  const passClass =
+    "inline-flex h-11 items-center rounded-full bg-pine px-4 text-[14px] font-medium text-chalk";
+  const passClassMobile =
+    "mt-1 inline-flex h-11 items-center justify-center rounded-full bg-pine text-sm font-medium text-chalk";
 
   return (
     <header className="sticky top-0 z-40 border-b border-hairline bg-chalk/90 pt-[env(safe-area-inset-top)] backdrop-blur-md">
@@ -22,12 +32,15 @@ export function SiteHeader() {
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/#custom"
-            className="inline-flex h-11 items-center rounded-full bg-pine px-4 text-[14px] font-medium text-chalk"
-          >
-            Get a custom pass
-          </Link>
+          {onCustomPass ? (
+            <button type="button" onClick={openPass} className={passClass}>
+              Get a custom pass
+            </button>
+          ) : (
+            <Link href="/#custom" className={passClass}>
+              Get a custom pass
+            </Link>
+          )}
         </nav>
 
         <button
@@ -52,13 +65,15 @@ export function SiteHeader() {
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/#custom"
-              onClick={() => setOpen(false)}
-              className="mt-1 inline-flex h-11 items-center justify-center rounded-full bg-pine text-sm font-medium text-chalk"
-            >
-              Get a custom pass
-            </Link>
+            {onCustomPass ? (
+              <button type="button" onClick={openPass} className={passClassMobile}>
+                Get a custom pass
+              </button>
+            ) : (
+              <Link href="/#custom" onClick={() => setOpen(false)} className={passClassMobile}>
+                Get a custom pass
+              </Link>
+            )}
           </div>
         </div>
       ) : null}

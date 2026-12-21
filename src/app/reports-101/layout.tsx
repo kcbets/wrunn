@@ -1,16 +1,9 @@
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { ReportsShell } from "@/components/ReportsShell";
 
 export default function ReportsLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <>
-      <SiteHeader />
-      {children}
-      <SiteFooter />
-    </>
-  );
+  return <ReportsShell>{children}</ReportsShell>;
 }
