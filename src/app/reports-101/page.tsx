@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ChefDemoQr } from "@/components/ChefDemoQr";
 import { CustomPassForm } from "@/components/CustomPassForm";
 
 export const metadata: Metadata = {
@@ -144,14 +145,7 @@ export default function ReportsPage() {
                       <p className="mt-1 text-[16px] font-semibold leading-tight">{chef.name}</p>
                       <p className="mt-1 text-[13px] leading-snug text-ink/70">{chef.menu}</p>
                     </div>
-                    <Image
-                      src="/photos/reports/example-qr.png"
-                      alt=""
-                      width={64}
-                      height={64}
-                      unoptimized
-                      className="h-16 w-16 shrink-0"
-                    />
+                    <ChefDemoQr />
                   </div>
                   <div className="mt-3 flex items-center justify-between text-[13px] font-semibold text-pine">
                     <span>{chef.order}</span>
