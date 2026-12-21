@@ -91,6 +91,21 @@ export function HomePage() {
         <div className="home-work">
           <HomeCarousel />
         </div>
+        <section className="home-proof mx-auto max-w-[760px] px-5 pb-16 pt-4 sm:px-10 sm:pb-20 sm:pt-6 lg:px-16">
+          <p className="text-[clamp(19px,1.75vw,25px)] font-medium leading-[1.45] tracking-[-0.012em] text-pine">
+            We&apos;ve already demonstrated that consumers are willing to add branded cards to their digital wallets, keep them, and engage with the brand.
+          </p>
+          <ul className="mt-8 list-disc space-y-3 pl-5 text-[clamp(19px,1.75vw,25px)] font-medium leading-[1.45] tracking-[-0.012em] text-pine sm:mt-10">
+            <li>40% online store click through rate</li>
+            <li>98% wallet pass retention after seven days</li>
+            <li>69% wallet pass adoption</li>
+            <li>2× previous event signup record (177 email sign ups)</li>
+            <li>20% of samples converted to email signups</li>
+          </ul>
+          <p className="mt-8 text-[clamp(19px,1.75vw,25px)] font-medium leading-[1.45] tracking-[-0.012em] text-pine sm:mt-10">
+            We&apos;re exploring partnerships that would allow us to recruit qualified consumers, expose them to different marketing experiences, and measure their actual purchasing behavior over 90 days, including in physical retail environments. Wrunn measures what happens after the sample.
+          </p>
+        </section>
       </main>
       <HomeFooter onBook={() => setBookingOpen(true)} />
       <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />

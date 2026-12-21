@@ -71,6 +71,7 @@ body {
 .home-anim .home-tagline,
 .home-anim .home-cta,
 .home-anim .home-work,
+.home-anim .home-proof,
 .home-anim .home-footer {
   opacity: 0;
 }
@@ -78,6 +79,7 @@ body {
 .home-anim .home-tagline,
 .home-anim .home-cta,
 .home-anim .home-work,
+.home-anim .home-proof,
 .home-anim .home-footer {
   transform: translateY(8px);
 }
@@ -107,8 +109,12 @@ body {
   animation: homeRiseIn 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 1.38s both;
 }
 
-.home-anim.play .home-footer {
+.home-anim.play .home-proof {
   animation: homeRiseIn 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 1.5s both;
+}
+
+.home-anim.play .home-footer {
+  animation: homeRiseIn 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 1.62s both;
 }
 
 @keyframes wmReveal {
@@ -176,6 +182,7 @@ body {
   .home-anim .home-tagline,
   .home-anim .home-cta,
   .home-anim .home-work,
+  .home-anim .home-proof,
   .home-anim .home-footer {
     opacity: 1;
     transform: none;
