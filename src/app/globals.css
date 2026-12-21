@@ -48,6 +48,113 @@ body {
   font-family: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
 }
 
+.home-wm-clip {
+  clip-path: inset(-4% 100% -4% -2%);
+}
+
+.home-dash {
+  visibility: hidden;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 17%;
+  height: 7.5%;
+  margin-top: -3.75%;
+  background: #0f3d2e;
+  border-radius: 999px;
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.home-anim .home-nav,
+.home-anim .home-tagline,
+.home-anim .home-cta,
+.home-anim .home-work,
+.home-anim .home-footer {
+  opacity: 0;
+}
+
+.home-anim .home-tagline,
+.home-anim .home-cta,
+.home-anim .home-work,
+.home-anim .home-footer {
+  transform: translateY(8px);
+}
+
+.home-anim.play .home-wm-clip {
+  animation: wmReveal 1s cubic-bezier(0.77, 0, 0.175, 1) 0.25s both;
+}
+
+.home-anim.play .home-dash {
+  visibility: visible;
+  animation: dashSweep 1s cubic-bezier(0.77, 0, 0.175, 1) 0.25s forwards;
+}
+
+.home-anim.play .home-nav {
+  animation: homeFadeIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.95s both;
+}
+
+.home-anim.play .home-tagline {
+  animation: homeRiseIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 1.08s both;
+}
+
+.home-anim.play .home-cta {
+  animation: homeRiseIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 1.26s both;
+}
+
+.home-anim.play .home-work {
+  animation: homeRiseIn 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 1.38s both;
+}
+
+.home-anim.play .home-footer {
+  animation: homeRiseIn 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 1.5s both;
+}
+
+@keyframes wmReveal {
+  from {
+    clip-path: inset(-4% 100% -4% -2%);
+  }
+  to {
+    clip-path: inset(-4% -2% -4% -2%);
+  }
+}
+
+@keyframes dashSweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 1;
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(588.24%);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes homeFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes homeRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .hairline {
   border-color: var(--hairline);
 }
@@ -63,5 +170,24 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .home-anim .home-nav,
+  .home-anim .home-tagline,
+  .home-anim .home-cta,
+  .home-anim .home-work,
+  .home-anim .home-footer {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+
+  .home-anim .home-wm-clip {
+    clip-path: none;
+    animation: none !important;
+  }
+
+  .home-anim .home-dash {
+    display: none;
   }
 }

@@ -3,14 +3,14 @@ import { Wordmark } from "@/components/Wordmark";
 
 export function HomeFooter({ onBook }: { onBook: () => void }) {
   return (
-    <footer className="border-t border-[#e8e8e8] bg-white px-5 py-12 sm:px-10 sm:py-[72px] lg:px-16">
+    <footer className="home-footer border-t border-[#e6e9e7] bg-white px-5 py-12 sm:px-10 sm:py-16 lg:px-16">
       <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr_1fr] lg:gap-12">
         <div className="max-w-[340px]">
           <Link href="/" className="inline-block text-pine" aria-label="wrunn home">
             <Wordmark className="h-7 w-auto" />
           </Link>
-          <p className="font-serif mt-7 text-[22px] leading-[1.3] tracking-tight text-[#0a0a0a] sm:text-[24px]">
-            Real-world activations, built to measure
+          <p className="mt-4 text-[16px] font-medium tracking-[-0.01em] text-pine">
+            Meaningful reporting for brand activations
           </p>
         </div>
         <div>
