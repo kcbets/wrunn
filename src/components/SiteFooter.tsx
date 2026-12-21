@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PartnershipLink } from "@/components/PartnershipLink";
 import { Wordmark } from "@/components/Wordmark";
 
 export function SiteFooter({ onCustomPass }: { onCustomPass?: () => void }) {
@@ -11,7 +12,11 @@ export function SiteFooter({ onCustomPass }: { onCustomPass?: () => void }) {
           <Link href="/" className="inline-block text-pine" aria-label="wrunn home">
             <Wordmark className="h-5 w-auto" />
           </Link>
-          <p className="font-serif mt-7 text-[24px] leading-[1.3] tracking-tight text-ink">
+          <p className="mt-5 text-[16px] font-medium tracking-[-0.01em] text-pine">
+            Meaningful reporting for brand activations.
+          </p>
+          <PartnershipLink />
+          <p className="font-serif mt-5 text-[24px] leading-[1.3] tracking-tight text-ink">
             Real-world activations, built to measure
           </p>
         </div>

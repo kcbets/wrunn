@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PartnershipLink } from "@/components/PartnershipLink";
 import { Wordmark } from "@/components/Wordmark";
 
 export function HomeFooter({ onBook }: { onBook: () => void }) {
@@ -12,6 +13,7 @@ export function HomeFooter({ onBook }: { onBook: () => void }) {
           <p className="mt-4 text-[16px] font-medium tracking-[-0.01em] text-pine">
             Meaningful reporting for brand activations.
           </p>
+          <PartnershipLink />
         </div>
         <div>
           <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-[#8a8f94]">
