@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { CustomPassForm } from "@/components/CustomPassForm";
 
 export const metadata: Metadata = {
   title: "Reports 101",
@@ -195,7 +196,7 @@ export default function ReportsPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1312px] px-5 py-8 pb-20 sm:px-10 lg:px-16 lg:py-12 lg:pb-24">
+      <section className="mx-auto max-w-[1312px] px-5 py-8 pb-12 sm:px-10 lg:px-16 lg:py-12 lg:pb-16">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-pine">The report</p>
@@ -236,6 +237,7 @@ export default function ReportsPage() {
         </p>
       </section>
 
+      <CustomPassForm />
     </main>
   );
 }

@@ -4,12 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Wordmark } from "@/components/Wordmark";
 
-const LINKS = [
-  { href: "/reports-101", label: "Reports 101" },
-  { href: "/coffee", label: "Coffee Demo" },
-  { href: "/cpg", label: "CPG" },
-  { href: "/festival", label: "Festival" },
-];
+const LINKS = [{ href: "/reports-101", label: "Reports 101" }];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
