@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BookingModal } from "@/components/BookingModal";
+import { GuideModal } from "@/components/GuideModal";
 import { HomeCarousel } from "@/components/HomeCarousel";
 import { HomeFooter } from "@/components/HomeFooter";
 import { HomeHeader } from "@/components/HomeHeader";
@@ -10,6 +11,7 @@ import { Wordmark } from "@/components/Wordmark";
 
 export function HomePage() {
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [play, setPlay] = useState(false);
 
   useEffect(() => {
@@ -105,10 +107,26 @@ export function HomePage() {
           <p className="mt-8 text-[clamp(19px,1.75vw,25px)] font-medium leading-[1.45] tracking-[-0.012em] text-pine sm:mt-10">
             We&apos;re exploring partnerships that would allow us to recruit qualified consumers, expose them to different marketing experiences, and measure their actual purchasing behavior over 90 days, including in physical retail environments. Wrunn measures what happens after the sample.
           </p>
+          <div className="mt-8 flex flex-wrap items-center gap-5 sm:mt-10 sm:gap-[30px]">
+            <Link
+              href="/coffee"
+              className="inline-flex items-center gap-[9px] text-[15px] font-medium text-pine sm:text-[15.5px]"
+            >
+              Try the coffee demo <span aria-hidden="true">→</span>
+            </Link>
+            <button
+              type="button"
+              onClick={() => setGuideOpen(true)}
+              className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-pine px-5 text-[15px] font-semibold text-white sm:min-h-[50px] sm:px-[26px] sm:text-[15.5px]"
+            >
+              Learn more
+            </button>
+          </div>
         </section>
       </main>
       <HomeFooter onBook={() => setBookingOpen(true)} />
       <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
+      <GuideModal open={guideOpen} onClose={() => setGuideOpen(false)} />
     </div>
   );
 }

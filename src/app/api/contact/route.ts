@@ -37,16 +37,25 @@ async function deliverLead(payload: ContactPayload) {
           `Email: ${payload.email}`,
           `Business: ${payload.business}`,
         ].join("\n")
-      : [
-          `Email: ${payload.email}`,
-          `Brand: ${payload.brand}`,
-          `Unlock: ${payload.unlock}`,
-          `Audience: ${payload.audienceSize}`,
-        ].join("\n");
+      : payload.intent === "guide"
+        ? [
+            `Company: ${payload.company}`,
+            `Email: ${payload.email}`,
+            `Audience: ${payload.audienceSize}`,
+            "Request: Wallet Pass 101 guide",
+          ].join("\n")
+        : [
+            `Email: ${payload.email}`,
+            `Brand: ${payload.brand}`,
+            `Unlock: ${payload.unlock}`,
+            `Audience: ${payload.audienceSize}`,
+          ].join("\n");
   const subject =
     payload.intent === "booking"
-      ? `wrunn meeting request — ${payload.business}`
-      : `wrunn custom pass — ${payload.brand}`;
+      ? `wrunn meeting request: ${payload.business}`
+      : payload.intent === "guide"
+        ? `wrunn Wallet Pass 101 request: ${payload.company}`
+        : `wrunn custom pass: ${payload.brand}`;
 
   let delivered = false;
 

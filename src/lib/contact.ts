@@ -17,6 +17,13 @@ export type ContactPayload =
       email: string;
       business: string;
       website?: string;
+    }
+  | {
+      intent: "guide";
+      company: string;
+      email: string;
+      audienceSize: AudienceSize;
+      website?: string;
     };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -34,6 +41,32 @@ export function parseContactPayload(input: unknown):
 
   if (website) {
     return { ok: false, error: "Unable to send this request." };
+  }
+
+  if (body.intent === "guide") {
+    const company = typeof body.company === "string" ? body.company.trim() : "";
+    const audienceSize =
+      typeof body.audienceSize === "string" ? body.audienceSize.trim() : "";
+
+    if (company.length < 2 || company.length > 80) {
+      return { ok: false, error: "Please enter your company name." };
+    }
+    if (!EMAIL_PATTERN.test(email) || email.length > 120) {
+      return { ok: false, error: "Please enter a valid email." };
+    }
+    if (!AUDIENCE_SIZES.includes(audienceSize as AudienceSize)) {
+      return { ok: false, error: "Please choose how many people could use wallet passes." };
+    }
+
+    return {
+      ok: true,
+      data: {
+        intent: "guide",
+        company,
+        email,
+        audienceSize: audienceSize as AudienceSize,
+      },
+    };
   }
 
   if (body.intent === "booking") {
