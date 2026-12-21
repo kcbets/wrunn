@@ -18,6 +18,7 @@ export function HomeFooter({ onBook }: { onBook: () => void }) {
             Get involved
           </p>
           <div className="mt-5 flex flex-col items-start gap-4 text-[16px] text-[#0a0a0a]">
+            <Link href="/reports-101">Reports 101</Link>
             <Link href="/coffee">Try the coffee demo</Link>
             <button type="button" onClick={onBook} className="text-left">
               For brands

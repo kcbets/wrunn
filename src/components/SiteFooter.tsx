@@ -18,6 +18,7 @@ export function SiteFooter() {
             Get involved
           </p>
           <div className="mt-5 flex flex-col gap-4 text-[16px]">
+            <Link href="/reports-101">Reports 101</Link>
             <Link href="/coffee">Coffee Demo</Link>
             <Link href="/cpg">CPG</Link>
             <Link href="/festival">Festival</Link>

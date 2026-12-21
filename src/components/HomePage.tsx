@@ -74,13 +74,12 @@ export function HomePage() {
             Meaningful reporting for brand activations.
           </p>
           <div className="home-cta mt-[30px] flex flex-wrap items-center justify-center gap-5 sm:mt-[38px] sm:gap-[30px]">
-            <button
-              type="button"
-              onClick={() => setBookingOpen(true)}
-              className="inline-flex h-[46px] items-center rounded-full bg-pine px-[22px] text-[15px] font-semibold text-white sm:h-[50px] sm:px-[26px] sm:text-[15.5px]"
+            <Link
+              href="/reports-101"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-pine px-5 text-center text-[15px] font-semibold leading-tight text-white sm:min-h-[50px] sm:px-[26px] sm:text-[15.5px]"
             >
-              Book a meeting
-            </button>
+              View our guide to reports 101
+            </Link>
             <Link
               href="/coffee"
               className="inline-flex items-center gap-[9px] text-[15px] font-medium text-pine sm:text-[15.5px]"
