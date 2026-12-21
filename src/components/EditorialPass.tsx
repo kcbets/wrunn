@@ -60,7 +60,8 @@ export function EditorialPass({
           src={stripSrc}
           alt={stripAlt}
           fill
-          sizes="380px"
+          unoptimized
+          priority
           className="object-cover"
         />
         {pill ? (

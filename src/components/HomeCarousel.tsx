@@ -103,7 +103,7 @@ function PhotoRow({
       className="flex w-max gap-2.5 py-0.5 sm:gap-3.5"
       style={offset ? { paddingLeft: offset } : undefined}
     >
-      {photos.map((photo) => (
+      {photos.map((photo, index) => (
         <div
           key={photo.src}
           data-card
@@ -113,7 +113,8 @@ function PhotoRow({
             src={photo.src}
             alt={photo.alt}
             fill
-            sizes="(max-width: 700px) 90vw, 33vw"
+            unoptimized
+            priority={index < 3}
             className="object-cover"
             draggable={false}
           />
