@@ -1,4 +1,4 @@
-import { parseContactPayload } from "@/lib/contact";
+import { parseContactPayload, type ContactPayload } from "@/lib/contact";
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS = 6;
@@ -24,23 +24,29 @@ function allowRequest(ip: string) {
   return true;
 }
 
-async function deliverLead(payload: {
-  email: string;
-  brand: string;
-  unlock: string;
-  audienceSize: string;
-}) {
+async function deliverLead(payload: ContactPayload) {
   const webhook = process.env.CONTACT_WEBHOOK_URL?.trim();
   const resendKey = process.env.RESEND_API_KEY?.trim();
   const to = process.env.CONTACT_TO_EMAIL?.trim();
   const from = process.env.CONTACT_FROM_EMAIL?.trim();
 
-  const summary = [
-    `Email: ${payload.email}`,
-    `Brand: ${payload.brand}`,
-    `Unlock: ${payload.unlock}`,
-    `Audience: ${payload.audienceSize}`,
-  ].join("\n");
+  const summary =
+    payload.intent === "booking"
+      ? [
+          `Name: ${payload.name}`,
+          `Email: ${payload.email}`,
+          `Business: ${payload.business}`,
+        ].join("\n")
+      : [
+          `Email: ${payload.email}`,
+          `Brand: ${payload.brand}`,
+          `Unlock: ${payload.unlock}`,
+          `Audience: ${payload.audienceSize}`,
+        ].join("\n");
+  const subject =
+    payload.intent === "booking"
+      ? `wrunn meeting request — ${payload.business}`
+      : `wrunn custom pass — ${payload.brand}`;
 
   let delivered = false;
 
@@ -67,7 +73,7 @@ async function deliverLead(payload: {
         from,
         to: [to],
         reply_to: payload.email,
-        subject: `wrunn custom pass — ${payload.brand}`,
+        subject,
         text: summary,
       }),
     });

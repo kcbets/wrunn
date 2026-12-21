@@ -2,13 +2,22 @@ export const AUDIENCE_SIZES = ["Under 500", "500 – 5,000", "5,000+"] as const;
 
 export type AudienceSize = (typeof AUDIENCE_SIZES)[number];
 
-export type ContactPayload = {
-  email: string;
-  brand: string;
-  unlock: string;
-  audienceSize: AudienceSize;
-  website?: string;
-};
+export type ContactPayload =
+  | {
+      intent: "custom-pass";
+      email: string;
+      brand: string;
+      unlock: string;
+      audienceSize: AudienceSize;
+      website?: string;
+    }
+  | {
+      intent: "booking";
+      name: string;
+      email: string;
+      business: string;
+      website?: string;
+    };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -21,15 +30,36 @@ export function parseContactPayload(input: unknown):
 
   const body = input as Record<string, unknown>;
   const email = typeof body.email === "string" ? body.email.trim() : "";
-  const brand = typeof body.brand === "string" ? body.brand.trim() : "";
-  const unlock = typeof body.unlock === "string" ? body.unlock.trim() : "";
-  const audienceSize =
-    typeof body.audienceSize === "string" ? body.audienceSize.trim() : "";
   const website = typeof body.website === "string" ? body.website.trim() : "";
 
   if (website) {
     return { ok: false, error: "Unable to send this request." };
   }
+
+  if (body.intent === "booking") {
+    const name = typeof body.name === "string" ? body.name.trim() : "";
+    const business = typeof body.business === "string" ? body.business.trim() : "";
+
+    if (name.length < 2 || name.length > 80) {
+      return { ok: false, error: "Please enter your name." };
+    }
+    if (!EMAIL_PATTERN.test(email) || email.length > 120) {
+      return { ok: false, error: "Please enter a valid business email." };
+    }
+    if (business.length < 2 || business.length > 80) {
+      return { ok: false, error: "Please enter your business name." };
+    }
+
+    return {
+      ok: true,
+      data: { intent: "booking", name, email, business },
+    };
+  }
+
+  const brand = typeof body.brand === "string" ? body.brand.trim() : "";
+  const unlock = typeof body.unlock === "string" ? body.unlock.trim() : "";
+  const audienceSize =
+    typeof body.audienceSize === "string" ? body.audienceSize.trim() : "";
 
   if (!EMAIL_PATTERN.test(email) || email.length > 120) {
     return { ok: false, error: "Please enter a valid work email." };
@@ -50,6 +80,7 @@ export function parseContactPayload(input: unknown):
   return {
     ok: true,
     data: {
+      intent: "custom-pass",
       email,
       brand,
       unlock,
