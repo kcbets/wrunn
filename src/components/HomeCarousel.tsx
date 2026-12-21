@@ -20,53 +20,65 @@ const ROW_TWO = [
 ];
 
 export function HomeCarousel() {
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(0);
+  const scrollerRef = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(394);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
 
   useEffect(() => {
-    function layout() {
-      const width = viewportRef.current?.clientWidth ?? window.innerWidth;
-      const gap = 14;
-      const visible = width <= 700 ? 1.05 : 3.05;
-      const card = (width - gap * Math.floor(visible)) / visible;
-      setStep(card + gap);
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+
+    function sync() {
+      const node = scrollerRef.current;
+      if (!node) return;
+      const card = node.querySelector<HTMLElement>("[data-card]");
+      const row = node.querySelector<HTMLElement>("[data-row]");
+      const gap = row ? Number.parseFloat(getComputedStyle(row).columnGap || getComputedStyle(row).gap) || 0 : 0;
+      if (card) setStep(card.getBoundingClientRect().width + gap);
+      const maxScroll = node.scrollWidth - node.clientWidth;
+      setCanPrev(node.scrollLeft > 2);
+      setCanNext(node.scrollLeft < maxScroll - 2);
     }
-    layout();
-    window.addEventListener("resize", layout);
-    return () => window.removeEventListener("resize", layout);
+
+    sync();
+    scroller.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    return () => {
+      scroller.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+    };
   }, []);
 
   function move(dir: number) {
-    setIndex((current) => {
-      const next = current + dir;
-      if (next < 0) return ROW_ONE.length - 1;
-      if (next >= ROW_ONE.length) return 0;
-      return next;
-    });
+    scrollerRef.current?.scrollBy({ left: dir * step, behavior: "smooth" });
   }
 
   return (
     <section id="work" className="relative bg-white pb-16 sm:pb-[94px]" aria-label="Work photos">
-      <div className="relative" ref={viewportRef}>
+      <div className="relative">
         <button
           type="button"
           onClick={() => move(-1)}
-          className="absolute left-2 top-1/2 z-10 flex h-[38px] w-[38px] -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-black bg-white/90 text-black sm:left-[18px] sm:h-[46px] sm:w-[46px]"
+          disabled={!canPrev}
+          className="absolute left-2 top-1/2 z-10 flex h-[38px] w-[38px] -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-black bg-white/90 text-black disabled:opacity-35 sm:left-[18px] sm:h-[46px] sm:w-[46px]"
           aria-label="Previous photos"
         >
           <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6">
             <path d="M15 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
-        <PhotoRow photos={ROW_ONE} offset={-index * step} />
-        <div className="mt-2.5">
-          <PhotoRow photos={ROW_TWO} offset={index * step - step / 2} />
+        <div ref={scrollerRef} className="home-carousel-scroll">
+          <PhotoRow photos={ROW_ONE} />
+          <div className="mt-2.5">
+            <PhotoRow photos={ROW_TWO} offset={step / 2} />
+          </div>
         </div>
         <button
           type="button"
           onClick={() => move(1)}
-          className="absolute right-2 top-1/2 z-10 flex h-[38px] w-[38px] -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-black bg-white/90 text-black sm:right-[18px] sm:h-[46px] sm:w-[46px]"
+          disabled={!canNext}
+          className="absolute right-2 top-1/2 z-10 flex h-[38px] w-[38px] -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-black bg-white/90 text-black disabled:opacity-35 sm:right-[18px] sm:h-[46px] sm:w-[46px]"
           aria-label="Next photos"
         >
           <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -80,32 +92,33 @@ export function HomeCarousel() {
 
 function PhotoRow({
   photos,
-  offset,
+  offset = 0,
 }: {
   photos: { src: string; alt: string }[];
-  offset: number;
+  offset?: number;
 }) {
   return (
-    <div className="overflow-hidden py-0.5">
-      <div
-        className="flex gap-2.5 transition-transform duration-500 sm:gap-3.5"
-        style={{ transform: `translateX(${offset}px)` }}
-      >
-        {photos.map((photo) => (
-          <div
-            key={photo.src}
-            className="relative aspect-[4/5] w-[calc((100vw-10px)/1.05)] shrink-0 overflow-hidden bg-[#f3f3f3] sm:w-[calc((100vw-42px)/3.05)]"
-          >
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              sizes="(max-width: 700px) 90vw, 33vw"
-              className="object-cover"
-            />
-          </div>
-        ))}
-      </div>
+    <div
+      data-row
+      className="flex w-max gap-2.5 py-0.5 sm:gap-3.5"
+      style={offset ? { paddingLeft: offset } : undefined}
+    >
+      {photos.map((photo) => (
+        <div
+          key={photo.src}
+          data-card
+          className="relative aspect-[4/5] w-[calc((100vw-10px)/1.05)] shrink-0 overflow-hidden bg-[#f3f3f3] sm:w-[calc((100vw-42px)/3.05)]"
+        >
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            sizes="(max-width: 700px) 90vw, 33vw"
+            className="object-cover"
+            draggable={false}
+          />
+        </div>
+      ))}
     </div>
   );
 }
