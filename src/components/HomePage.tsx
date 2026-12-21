@@ -80,7 +80,7 @@ export function HomePage() {
               href="#proof"
               className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-pine px-5 text-center text-[15px] font-semibold leading-tight text-white sm:min-h-[50px] sm:px-[26px] sm:text-[15.5px]"
             >
-              View our guide to reports 101
+              See the numbers
             </a>
             <Link
               href="/coffee"
