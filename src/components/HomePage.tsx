@@ -71,7 +71,7 @@ export function HomePage() {
             <div className="home-dash" aria-hidden="true" />
           </div>
           <p className="home-tagline mt-[18px] text-[clamp(19px,1.75vw,25px)] font-medium tracking-[-0.012em] text-pine sm:mt-[26px]">
-            Meaningful reporting for brand activations
+            Meaningful reporting for brand activations.
           </p>
           <div className="home-cta mt-[30px] flex flex-wrap items-center justify-center gap-5 sm:mt-[38px] sm:gap-[30px]">
             <button

@@ -10,7 +10,7 @@ export function HomeFooter({ onBook }: { onBook: () => void }) {
             <Wordmark className="h-7 w-auto" />
           </Link>
           <p className="mt-4 text-[16px] font-medium tracking-[-0.01em] text-pine">
-            Meaningful reporting for brand activations
+            Meaningful reporting for brand activations.
           </p>
         </div>
         <div>

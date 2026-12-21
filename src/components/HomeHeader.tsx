@@ -1,9 +1,15 @@
 "use client";
 
+import Link from "next/link";
+import { Wordmark } from "@/components/Wordmark";
+
 export function HomeHeader({ onBook }: { onBook: () => void }) {
   return (
     <header className="home-nav bg-white pt-[env(safe-area-inset-top)]">
-      <div className="flex h-[68px] items-center justify-end px-5 sm:h-[84px] sm:px-10 lg:px-16">
+      <div className="flex h-[68px] items-center justify-between px-5 sm:h-[84px] sm:px-10 lg:px-16">
+        <Link href="/" className="text-pine" aria-label="wrunn home">
+          <Wordmark className="h-7 w-auto sm:h-9" />
+        </Link>
         <button
           type="button"
           onClick={onBook}
