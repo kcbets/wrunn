@@ -4,7 +4,7 @@ import Image from "next/image";
 export const metadata: Metadata = {
   title: "Reports 101",
   description:
-    "How an Apple Wallet pass reports back, shown with the Kitsé Kitchen example of three neighborhood chefs.",
+    "How an Apple Wallet pass reports back, shown with an example culinary activation and three neighborhood chefs.",
 };
 
 const CHEFS = [
@@ -50,7 +50,7 @@ const STEPS = [
   {
     n: "01",
     title: "Add your favorite chef",
-    body: "One tap on the chef's profile or order confirmation on kitse.co, or a tap-or-scan card tucked in the meal bag. No app to download. Android gets a web version.",
+    body: "One tap on the chef's profile or order confirmation on the brand site, or a tap-or-scan card tucked in the meal bag. No app to download. Android gets a web version.",
   },
   {
     n: "02",
@@ -60,7 +60,7 @@ const STEPS = [
   {
     n: "03",
     title: "One-tap reorder, fully tracked",
-    body: "Regulars tap straight through to order from that chef again. Kitsé sees every add, removal, and tap, by chef and by source: kitse.co or the bag card.",
+    body: "Regulars tap straight through to order from that chef again. The brand sees every add, removal, and tap, by chef and by source: the website or the bag card.",
   },
 ] as const;
 
@@ -97,7 +97,7 @@ export default function ReportsPage() {
         </div>
         <div>
           <p className="text-[17px] leading-[1.55] text-ink/80 sm:text-[18px]">
-            Kitsé is a marketplace of permitted neighborhood home chefs across LA. Instead of one generic brand pass, each chef gets their own Apple Wallet pass, so regulars hear from them directly.
+            This example culinary activation works with neighborhood home chefs. Instead of one generic brand pass, each chef gets their own Apple Wallet pass, so regulars hear from them directly.
           </p>
           <p className="mt-4 text-[14px] leading-[1.5] text-muted">
             Chefs, dishes, and photos on this page are illustrative examples.
@@ -105,7 +105,7 @@ export default function ReportsPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1312px] px-5 py-8 sm:px-10 lg:px-16" aria-label="Example Kitsé chefs">
+      <section className="mx-auto max-w-[1312px] px-5 py-8 sm:px-10 lg:px-16" aria-label="Example chefs">
         <div className="grid gap-5 lg:grid-cols-3">
           {CHEFS.map((chef, index) => (
             <article key={chef.name} className="overflow-hidden rounded-[28px] bg-[#241c18] text-white shadow-[0_22px_50px_-28px_rgba(15,61,46,0.55)]">
@@ -123,7 +123,7 @@ export default function ReportsPage() {
               <div className="relative z-10 -mt-14 px-3 pb-3">
                 <div className="rounded-[22px] bg-white p-3 text-ink shadow-[0_12px_30px_-18px_rgba(0,0,0,0.45)]">
                   <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.08em] text-ink/45">
-                    <span>Kitsé</span>
+                    <span>Example</span>
                     <span className="text-right">
                       Neighborhood
                       <span className="mt-0.5 block text-[13px] font-semibold normal-case tracking-normal text-ink">
@@ -185,17 +185,17 @@ export default function ReportsPage() {
           <div className="flex-1">
             <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Two ways onto the phone.</h2>
             <p className="mt-2 max-w-[720px] text-[15.5px] leading-[1.55] text-chalk/85">
-              The Add to Apple Wallet button on kitse.co and the card in the bag each carry their own tracked link, so Kitsé knows which chefs&apos; customers keep the pass and where they came from.
+              The Add to Apple Wallet button on the brand site and the card in the bag each carry their own tracked link, so the brand knows which chefs&apos; customers keep the pass and where they came from.
             </p>
           </div>
           <p className="text-[13px] leading-snug text-chalk/70 sm:max-w-[180px] sm:text-right">
-            Kitsé × Wallet Pass
+            Example Wallet Pass
             <span className="mt-1 block">Chefs, dishes, and photos are examples.</span>
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1312px] px-5 py-8 sm:px-10 lg:px-16 lg:py-12">
+      <section className="mx-auto max-w-[1312px] px-5 py-8 pb-20 sm:px-10 lg:px-16 lg:py-12 lg:pb-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-pine">The report</p>
@@ -204,7 +204,7 @@ export default function ReportsPage() {
             </h2>
           </div>
           <p className="max-w-[420px] text-[15px] leading-[1.5] text-muted">
-            Example numbers below are illustrations from the Kitsé walkthrough, not a live report and not a wrunn case study.
+            Example numbers below are illustrations from this walkthrough, not a live report and not a wrunn case study.
           </p>
         </div>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -218,7 +218,7 @@ export default function ReportsPage() {
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {[
-            ["420", "Passes added", "260 from kitse.co, 160 from bag cards"],
+            ["420", "Passes added", "260 from the website, 160 from bag cards"],
             ["88%", "Still in Wallet", "After 4 weeks, 370 of 420"],
             ["190 vs 120", "Recipe vs. video", "Button taps, weeks 1 to 4"],
             ["74", "Top recipe views", "Korean bibimbap, week 2"],
@@ -236,26 +236,6 @@ export default function ReportsPage() {
         </p>
       </section>
 
-      <section className="mx-auto flex max-w-[1312px] flex-col gap-4 px-5 pb-20 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16">
-        <div>
-          <h2 className="text-[20px] font-semibold">Open the source guides</h2>
-          <p className="mt-1 text-[14.5px] text-muted">The same example, as designed for print.</p>
-        </div>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <a
-            href="/guides/kitse-chef-passes.pdf"
-            className="inline-flex h-12 items-center justify-center rounded-full bg-pine px-5 text-[15px] font-semibold text-white"
-          >
-            Chef pass showcase
-          </a>
-          <a
-            href="/guides/kitse-wallet-pass.pdf"
-            className="inline-flex h-12 items-center justify-center rounded-full border border-pine px-5 text-[15px] font-semibold text-pine"
-          >
-            Reporting explainer
-          </a>
-        </div>
-      </section>
     </main>
   );
 }
