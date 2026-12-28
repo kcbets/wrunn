@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Wordmark } from "@/components/Wordmark";
+import { pagePath, trackEvent } from "@/lib/analytics";
 
 const LINKS = [{ href: "/reports-101", label: "Reports 101" }];
 
@@ -11,6 +12,7 @@ export function SiteHeader({ onCustomPass }: { onCustomPass?: () => void }) {
 
   function openPass() {
     setOpen(false);
+    trackEvent("CTA Clicked", { name: "get_custom_pass", page: pagePath() });
     onCustomPass?.();
   }
 
@@ -37,7 +39,13 @@ export function SiteHeader({ onCustomPass }: { onCustomPass?: () => void }) {
               Get a custom pass
             </button>
           ) : (
-            <Link href="/#custom" className={passClass}>
+            <Link
+              href="/#custom"
+              className={passClass}
+              onClick={() =>
+                trackEvent("CTA Clicked", { name: "get_custom_pass", page: pagePath() })
+              }
+            >
               Get a custom pass
             </Link>
           )}
@@ -70,7 +78,14 @@ export function SiteHeader({ onCustomPass }: { onCustomPass?: () => void }) {
                 Get a custom pass
               </button>
             ) : (
-              <Link href="/#custom" onClick={() => setOpen(false)} className={passClassMobile}>
+              <Link
+                href="/#custom"
+                onClick={() => {
+                  trackEvent("CTA Clicked", { name: "get_custom_pass", page: pagePath() });
+                  setOpen(false);
+                }}
+                className={passClassMobile}
+              >
                 Get a custom pass
               </Link>
             )}

@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       </LegalSection>
       <LegalSection title="Website visits">
         <p>
-          When you visit the site, our hosting provider may process standard technical data such as IP address, browser type, pages requested, and the time of the request. We use that information to operate the site, keep it secure, and understand aggregate traffic.
+          When you visit the site, our hosting provider may process standard technical data such as IP address, browser type, pages requested, and the time of the request. We also use Vercel Web Analytics to understand aggregate traffic, including page visits and referring sites. Analytics events do not include names, emails, LinkedIn URLs, or message text from forms. We use that information to operate the site, keep it secure, and understand aggregate traffic.
         </p>
       </LegalSection>
       <LegalSection title="Contact and guide inquiries">

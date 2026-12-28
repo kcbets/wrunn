@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { PartnershipLink } from "@/components/PartnershipLink";
 import { Wordmark } from "@/components/Wordmark";
+import { trackEvent } from "@/lib/analytics";
 
 export function HomeFooter({ onBook }: { onBook: () => void }) {
   return (
@@ -20,8 +23,18 @@ export function HomeFooter({ onBook }: { onBook: () => void }) {
             Get involved
           </p>
           <div className="mt-5 flex flex-col items-start gap-4 text-[16px] text-[#0a0a0a]">
-            <Link href="/reports-101">Reports 101</Link>
-            <Link href="/coffee">Try the coffee demo</Link>
+            <Link
+              href="/reports-101"
+              onClick={() => trackEvent("CTA Clicked", { name: "reports_101", page: "/" })}
+            >
+              Reports 101
+            </Link>
+            <Link
+              href="/coffee"
+              onClick={() => trackEvent("CTA Clicked", { name: "try_coffee_demo", page: "/" })}
+            >
+              Try the coffee demo
+            </Link>
             <button type="button" onClick={onBook} className="text-left">
               For brands
             </button>

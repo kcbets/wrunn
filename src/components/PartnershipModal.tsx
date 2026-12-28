@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import { pagePath, trackEvent } from "@/lib/analytics";
 
 export function PartnershipModal({
   open,
@@ -58,6 +59,7 @@ export function PartnershipModal({
         setError(payload.error ?? "Something went wrong. Please try again.");
         return;
       }
+      trackEvent("Partnership Form Submitted", { page: pagePath() });
       setStatus("done");
     } catch {
       setStatus("error");

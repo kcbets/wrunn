@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { AppleWalletButton } from "@/components/AppleWalletButton";
 import { EditorialPass } from "@/components/EditorialPass";
 import { PhoneFrame } from "@/components/PhoneFrame";
+import { TryLiveDemoLink } from "@/components/TryLiveDemoLink";
 
 const DRINKS = ["Cortado", "Oat Matcha", "Cold Brew"] as const;
 
@@ -50,9 +51,7 @@ export function CoffeeExperience({
           </p>
           <div className="mt-11 flex flex-wrap items-center gap-7">
             <AppleWalletButton passUrl={passUrl} verticalLabel="Ninth Cup Coffee" />
-            <a href="#demo" className="text-[16px] font-medium">
-              Try the live demo ↓
-            </a>
+            <TryLiveDemoLink />
           </div>
           <p className="mt-4 text-[13.5px] text-muted">
             Add the sample pass to your iPhone, or test the 9th-cup punch below.

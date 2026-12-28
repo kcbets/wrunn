@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { pagePath, trackEvent } from "@/lib/analytics";
 
 export function AppleWalletButton({
   passUrl,
@@ -10,6 +11,14 @@ export function AppleWalletButton({
   verticalLabel: string;
 }) {
   const [open, setOpen] = useState(false);
+
+  function trackAdd() {
+    trackEvent("Wallet Pass Add Clicked", {
+      page: pagePath(),
+      vertical: verticalLabel,
+      live_pass: Boolean(passUrl),
+    });
+  }
 
   const button = (
     <>
@@ -26,6 +35,7 @@ export function AppleWalletButton({
       <a
         href={passUrl}
         className="inline-flex h-[58px] items-center gap-3 rounded-[11px] border border-white/20 bg-black px-[18px] text-white transition-colors hover:bg-[#1a1a1a]"
+        onClick={trackAdd}
       >
         {button}
       </a>
@@ -36,7 +46,10 @@ export function AppleWalletButton({
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          trackAdd();
+          setOpen(true);
+        }}
         className="inline-flex h-[58px] items-center gap-3 rounded-[11px] border border-white/20 bg-black px-[18px] text-white transition-colors hover:bg-[#1a1a1a]"
       >
         {button}
