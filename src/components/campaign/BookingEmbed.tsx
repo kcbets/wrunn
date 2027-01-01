@@ -1,7 +1,8 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { bookingProvider } from "@/lib/campaign";
+import { bookingProvider, calendlyEmbedUrl } from "@/lib/campaign";
 
 declare global {
   interface Window {
@@ -12,21 +13,62 @@ declare global {
   }
 }
 
+function parseEmbedHeight(value: unknown) {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string") {
+    const parsed = Number.parseInt(value, 10);
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+  return null;
+}
+
 export function BookingEmbed({ url }: { url: string }) {
+  const router = useRouter();
   const hostRef = useRef<HTMLDivElement>(null);
-  const [height, setHeight] = useState(760);
+  const [height, setHeight] = useState(720);
+  const [shouldLoad, setShouldLoad] = useState(false);
   const provider = bookingProvider(url);
 
   useEffect(() => {
-    if (provider !== "calendly") return;
+    const node = hostRef.current;
+    if (!node) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      const timer = window.setTimeout(() => setShouldLoad(true), 0);
+      return () => window.clearTimeout(timer);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "480px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (provider !== "calendly" || !shouldLoad) return;
     const parent = hostRef.current;
     if (!parent) return;
 
+    const embedUrl = calendlyEmbedUrl(url);
+    let redirected = false;
+
     function onMessage(event: MessageEvent) {
       if (event.origin !== "https://calendly.com") return;
-      const data = event.data as { event?: string; payload?: { height?: number } };
-      if (data?.event === "calendly.page_height" && typeof data.payload?.height === "number") {
-        setHeight(Math.max(680, Math.ceil(data.payload.height)));
+      const data = event.data as { event?: string; payload?: { height?: number | string } };
+      if (data?.event === "calendly.page_height") {
+        const nextHeight = parseEmbedHeight(data.payload?.height);
+        if (nextHeight) setHeight(Math.max(640, Math.ceil(nextHeight)));
+      }
+      if (data?.event === "calendly.event_scheduled" && !redirected) {
+        redirected = true;
+        router.push("/booked");
       }
     }
 
@@ -40,13 +82,13 @@ export function BookingEmbed({ url }: { url: string }) {
       document.head.appendChild(stylesheet);
     }
 
-    const existing = document.querySelector<HTMLScriptElement>("script[data-wrunn-calendly]");
     function mount() {
       if (!parent || !window.Calendly) return;
       parent.innerHTML = "";
-      window.Calendly.initInlineWidget({ url, parentElement: parent });
+      window.Calendly.initInlineWidget({ url: embedUrl, parentElement: parent });
     }
 
+    const existing = document.querySelector<HTMLScriptElement>("script[data-wrunn-calendly]");
     if (window.Calendly) {
       mount();
     } else if (existing) {
@@ -61,10 +103,10 @@ export function BookingEmbed({ url }: { url: string }) {
     }
 
     return () => window.removeEventListener("message", onMessage);
-  }, [provider, url]);
+  }, [provider, router, shouldLoad, url]);
 
   useEffect(() => {
-    if (provider !== "cal") return;
+    if (provider !== "cal" || !shouldLoad) return;
     const parent = hostRef.current;
     if (!parent) return;
 
@@ -92,7 +134,7 @@ export function BookingEmbed({ url }: { url: string }) {
       mount();
     });
     document.body.appendChild(script);
-  }, [provider, url]);
+  }, [provider, shouldLoad, url]);
 
   if (provider === "google") {
     return (
@@ -111,8 +153,8 @@ export function BookingEmbed({ url }: { url: string }) {
     <div
       ref={hostRef}
       id="wrunn-booking"
-      className="w-full overflow-hidden rounded-[20px] bg-white"
-      style={{ minHeight: height }}
+      className="w-full overflow-hidden rounded-[20px] bg-white [&_.calendly-inline-widget]:h-full [&_iframe]:h-full [&_iframe]:w-full"
+      style={{ height, minHeight: height }}
     />
   );
 }

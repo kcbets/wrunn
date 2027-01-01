@@ -1,6 +1,6 @@
 const PIXEL_ID_PATTERN = /^\d{5,20}$/;
 
-export const DEFAULT_BOOKING_URL = "https://calendar.app.google/Y6R9FKRGkEmWnsc8A";
+export const DEFAULT_BOOKING_URL = "https://calendly.com/wrunn/wrunn-demo";
 
 export function getMetaPixelId() {
   const value = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() ?? "";
@@ -36,4 +36,11 @@ export function bookingProvider(url: string) {
   if (host === "calendly.com" || host.endsWith(".calendly.com")) return "calendly" as const;
   if (host === "cal.com" || host.endsWith(".cal.com")) return "cal" as const;
   return "google" as const;
+}
+
+export function calendlyEmbedUrl(url: string) {
+  const embed = new URL(url);
+  embed.searchParams.set("hide_gdpr_banner", "1");
+  embed.searchParams.set("primary_color", "0f3d2e");
+  return embed.toString();
 }
