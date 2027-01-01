@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import { pagePath, trackEvent } from "@/lib/analytics";
 import { AUDIENCE_SIZES, type AudienceSize } from "@/lib/contact";
 
 export function GuideModal({
@@ -61,6 +62,7 @@ export function GuideModal({
         setError(payload.error ?? "Something went wrong. Please try again.");
         return;
       }
+      trackEvent("Wallet Pass 101 Guide Requested", { page: pagePath() });
       setStatus("done");
     } catch {
       setStatus("error");

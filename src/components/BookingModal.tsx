@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import { pagePath, trackEvent } from "@/lib/analytics";
 
 export function BookingModal({
   open,
@@ -48,6 +49,7 @@ export function BookingModal({
         setError(payload.error ?? "Something went wrong. Please try again.");
         return;
       }
+      trackEvent("Meeting Booking Submitted", { page: pagePath() });
       setStatus("done");
     } catch {
       setStatus("error");

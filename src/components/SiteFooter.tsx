@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { PartnershipLink } from "@/components/PartnershipLink";
 import { Wordmark } from "@/components/Wordmark";
+import { pagePath, trackEvent } from "@/lib/analytics";
 
 export function SiteFooter({ onCustomPass }: { onCustomPass?: () => void }) {
   return (
@@ -25,16 +26,50 @@ export function SiteFooter({ onCustomPass }: { onCustomPass?: () => void }) {
             Get involved
           </p>
           <div className="mt-5 flex flex-col gap-4 text-[16px]">
-            <Link href="/reports-101">Reports 101</Link>
-            <Link href="/coffee">Coffee Demo</Link>
-            <Link href="/cpg">CPG</Link>
-            <Link href="/festival">Festival</Link>
+            <Link
+              href="/reports-101"
+              onClick={() => trackEvent("CTA Clicked", { name: "reports_101", page: pagePath() })}
+            >
+              Reports 101
+            </Link>
+            <Link
+              href="/coffee"
+              onClick={() => trackEvent("CTA Clicked", { name: "coffee_demo", page: pagePath() })}
+            >
+              Coffee Demo
+            </Link>
+            <Link
+              href="/cpg"
+              onClick={() => trackEvent("CTA Clicked", { name: "cpg_demo", page: pagePath() })}
+            >
+              CPG
+            </Link>
+            <Link
+              href="/festival"
+              onClick={() => trackEvent("CTA Clicked", { name: "festival_demo", page: pagePath() })}
+            >
+              Festival
+            </Link>
             {onCustomPass ? (
-              <button type="button" onClick={onCustomPass} className="text-left">
+              <button
+                type="button"
+                onClick={() => {
+                  trackEvent("CTA Clicked", { name: "get_custom_pass", page: pagePath() });
+                  onCustomPass();
+                }}
+                className="text-left"
+              >
                 Get a custom pass
               </button>
             ) : (
-              <Link href="/#custom">Get a custom pass</Link>
+              <Link
+                href="/#custom"
+                onClick={() =>
+                  trackEvent("CTA Clicked", { name: "get_custom_pass", page: pagePath() })
+                }
+              >
+                Get a custom pass
+              </Link>
             )}
           </div>
         </div>

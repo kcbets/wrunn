@@ -8,6 +8,7 @@ import { HomeCarousel } from "@/components/HomeCarousel";
 import { HomeFooter } from "@/components/HomeFooter";
 import { HomeHeader } from "@/components/HomeHeader";
 import { Wordmark } from "@/components/Wordmark";
+import { trackEvent } from "@/lib/analytics";
 
 export function HomePage() {
   const [bookingOpen, setBookingOpen] = useState(false);
@@ -79,12 +80,14 @@ export function HomePage() {
             <a
               href="#proof"
               className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-pine px-5 text-center text-[15px] font-semibold leading-tight text-white sm:min-h-[50px] sm:px-[26px] sm:text-[15.5px]"
+              onClick={() => trackEvent("CTA Clicked", { name: "see_the_numbers", page: "/" })}
             >
               See the numbers
             </a>
             <Link
               href="/coffee"
               className="inline-flex items-center gap-[9px] text-[15px] font-medium text-pine sm:text-[15.5px]"
+              onClick={() => trackEvent("CTA Clicked", { name: "try_coffee_demo", page: "/" })}
             >
               Try the coffee demo <span aria-hidden="true">→</span>
             </Link>
@@ -130,12 +133,16 @@ export function HomePage() {
             <Link
               href="/coffee"
               className="inline-flex items-center gap-[9px] text-[15px] font-medium text-pine sm:text-[15.5px]"
+              onClick={() => trackEvent("CTA Clicked", { name: "try_coffee_demo", page: "/" })}
             >
               Try the coffee demo <span aria-hidden="true">→</span>
             </Link>
             <button
               type="button"
-              onClick={() => setGuideOpen(true)}
+              onClick={() => {
+                trackEvent("Wallet Pass 101 Guide Opened", { page: "/" });
+                setGuideOpen(true);
+              }}
               className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-pine px-5 text-[15px] font-semibold text-white sm:min-h-[50px] sm:px-[26px] sm:text-[15.5px]"
             >
               Learn more
@@ -143,7 +150,12 @@ export function HomePage() {
           </div>
         </section>
       </main>
-      <HomeFooter onBook={() => setBookingOpen(true)} />
+      <HomeFooter
+        onBook={() => {
+          trackEvent("Meeting Booking Clicked", { page: "/" });
+          setBookingOpen(true);
+        }}
+      />
       <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
       <GuideModal open={guideOpen} onClose={() => setGuideOpen(false)} />
     </div>

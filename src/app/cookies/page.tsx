@@ -21,7 +21,7 @@ export default function CookiesPage() {
       </LegalSection>
       <LegalSection title="Analytics cookies">
         <p>
-          If basic analytics cookies are enabled, they are used only to understand aggregate visits, such as which pages are viewed. They are not used to identify you for advertising. This site does not currently load a separate advertising cookie network.
+          wrunn uses Vercel Web Analytics to understand aggregate visits, such as which pages are viewed and which sites referred the visit. This analytics setup is not used to identify you for advertising, and it does not collect names, emails, or form contents. This site does not load a separate advertising cookie network.
         </p>
       </LegalSection>
       <LegalSection title="Managing cookies">

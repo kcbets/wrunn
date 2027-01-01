@@ -1,9 +1,12 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { usePathname } from "next/navigation";
+import { trackEvent } from "@/lib/analytics";
 import { AUDIENCE_SIZES, type AudienceSize } from "@/lib/contact";
 
 export function CustomPassForm() {
+  const pathname = usePathname();
   const [audience, setAudience] = useState<AudienceSize>("500 – 5,000");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
     "idle",
@@ -35,6 +38,7 @@ export function CustomPassForm() {
         setMessage(payload.error ?? "Something went wrong. Please try again.");
         return;
       }
+      trackEvent("Custom Pass Request Submitted", { page: pathname || "/" });
       form.reset();
       setAudience("500 – 5,000");
       setStatus("success");

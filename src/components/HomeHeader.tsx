@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Wordmark } from "@/components/Wordmark";
+import { trackEvent } from "@/lib/analytics";
 
 export function HomeHeader() {
   return (
@@ -13,6 +14,7 @@ export function HomeHeader() {
         <a
           href="#proof"
           className="inline-flex h-[38px] items-center rounded-full bg-pine px-[15px] text-[13.5px] font-semibold text-white sm:h-11 sm:px-5 sm:text-[15px]"
+          onClick={() => trackEvent("CTA Clicked", { name: "for_brands", page: "/" })}
         >
           For brands
         </a>

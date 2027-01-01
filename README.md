@@ -43,6 +43,10 @@ Coffee Add to Apple Wallet buttons and QR codes use the live Ninth Cup pass by d
 
 The contact form validates and succeeds without webhook or Resend credentials. Add those variables when you want leads delivered automatically.
 
+## Analytics
+
+Vercel Web Analytics records page views, referrers, and key actions. Custom events never include names, emails, LinkedIn URLs, or message text.
+
 ## Deploy
 
-Connect this repository to Vercel. The production host is `wrunn.com`.
+Connect this repository to Vercel. The production host is `wrunn.com`. Enable Web Analytics on the Vercel project so `/_vercel/insights` can collect visits.

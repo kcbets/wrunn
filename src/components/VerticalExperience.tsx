@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { AppleWalletButton } from "@/components/AppleWalletButton";
 import { EditorialPass, type EditorialPassProps } from "@/components/EditorialPass";
 import { PhoneFrame } from "@/components/PhoneFrame";
+import { TryLiveDemoLink } from "@/components/TryLiveDemoLink";
 
 export function VerticalExperience({
   eyebrow,
@@ -33,9 +34,7 @@ export function VerticalExperience({
           <p className="mt-7 max-w-[520px] text-[19px] leading-[1.58] text-muted">{subtitle}</p>
           <div className="mt-11 flex flex-wrap items-center gap-7">
             <AppleWalletButton passUrl={passUrl} verticalLabel={verticalLabel} />
-            <a href="#demo" className="text-[16px] font-medium">
-              Try the live demo ↓
-            </a>
+            <TryLiveDemoLink />
           </div>
         </div>
         <div className="relative flex justify-center">
