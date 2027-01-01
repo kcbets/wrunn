@@ -96,11 +96,14 @@ export function BookingEmbed({ url }: { url: string }) {
 
   if (provider === "google") {
     return (
-      <iframe
-        src={url}
-        title="Book a 15-minute demo"
-        className="min-h-[1200px] w-full rounded-[20px] border-0 bg-white"
-      />
+      <div className="overflow-hidden rounded-[20px] border border-hairline bg-white">
+        <iframe
+          src={url}
+          title="Book a 15-minute demo"
+          loading="lazy"
+          className="block h-[1480px] w-full border-0 bg-white sm:h-[1000px]"
+        />
+      </div>
     );
   }
 

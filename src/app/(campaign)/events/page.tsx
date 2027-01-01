@@ -113,7 +113,14 @@ export default function EventsPage() {
             </p>
             <div className="mt-6">
               {bookingUrl ? (
-                <BookingEmbed url={bookingUrl} />
+                <>
+                  <BookingEmbed url={bookingUrl} />
+                  <p className="mt-3 text-center text-[13px] leading-5 text-muted">
+                    <a href={bookingUrl} className="underline-offset-2 hover:underline" target="_blank" rel="noreferrer">
+                      Open the booking page
+                    </a>
+                  </p>
+                </>
               ) : (
                 <div className="rounded-[24px] border border-hairline bg-white px-6 py-10 text-center">
                   <p className="text-[16px] leading-6 text-ink/80">

@@ -1,13 +1,13 @@
 const PIXEL_ID_PATTERN = /^\d{5,20}$/;
 
+export const DEFAULT_BOOKING_URL = "https://calendar.app.google/Y6R9FKRGkEmWnsc8A";
+
 export function getMetaPixelId() {
   const value = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() ?? "";
   return PIXEL_ID_PATTERN.test(value) ? value : "";
 }
 
-export function getBookingUrl() {
-  const value = process.env.NEXT_PUBLIC_BOOKING_URL?.trim() ?? "";
-  if (!value) return "";
+function normalizeBookingUrl(value: string) {
   try {
     const url = new URL(value);
     if (url.protocol !== "https:") return "";
@@ -23,6 +23,12 @@ export function getBookingUrl() {
   } catch {
     return "";
   }
+}
+
+export function getBookingUrl() {
+  const override = process.env.NEXT_PUBLIC_BOOKING_URL?.trim() ?? "";
+  if (override) return normalizeBookingUrl(override);
+  return normalizeBookingUrl(DEFAULT_BOOKING_URL);
 }
 
 export function bookingProvider(url: string) {
